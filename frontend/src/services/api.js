@@ -1,0 +1,3 @@
+const BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+async function call(path, options={}) { const r=await fetch(`${BASE}${path}`,{headers:{'Content-Type':'application/json'},...options}); const data=await r.json(); if(!r.ok) throw new Error(data.error||'Request failed'); return data; }
+export const api={records:()=>call('/records'),add:(body)=>call('/records',{method:'POST',body:JSON.stringify(body)}),remove:(id)=>call(`/records/${id}`,{method:'DELETE'}),backup:()=>call('/backup',{method:'POST'}),backupInfo:()=>call('/backup'),failure:()=>call('/failure',{method:'POST'}),restore:()=>call('/restore',{method:'POST'}),reset:()=>call('/reset',{method:'POST'}),status:()=>call('/status'),analytics:()=>call('/analytics'),logs:()=>call('/logs')};
